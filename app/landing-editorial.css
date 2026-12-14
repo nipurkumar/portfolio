@@ -1,0 +1,16 @@
+.work-index .section-lead{padding-bottom:1rem;border-bottom:1px solid var(--rule);margin-bottom:0}
+.work-index .project-catalog{border-top:0}
+.work-index .catalog-entry:first-child{padding-top:1.5rem}
+.profile-band{position:relative;min-height:0;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);border-block:1px solid var(--rule);background:var(--paper);padding:clamp(1.1rem,5vw,5.25rem) var(--pad);gap:clamp(1.1rem,6vw,6.5rem)}
+.profile-band .portrait{min-height:clamp(17rem,40vw,39rem);background-position:center 42%;border:1px solid var(--rule)}
+.profile-band .profile-copy{padding:0;max-width:620px}
+.profile-band h2{max-width:11ch}
+.profile-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+.index-section{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(1rem,5vw,5.25rem)}
+.index-section .index-grid{margin-top:0}
+.index-section .index-grid a{min-height:62px}
+@media(max-width:760px){
+ .profile-band,.index-section{grid-template-columns:1fr}
+ .profile-band .portrait{min-height:clamp(15rem,72vw,28rem)}
+ .profile-band .profile-copy{padding:1.35rem 0}
+}

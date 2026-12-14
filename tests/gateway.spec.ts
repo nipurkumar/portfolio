@@ -1,0 +1,67 @@
+import { test,expect } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { projects } from '../src/content';
+
+test('cinematic gateway renders real animation and persists navigation settings',async({page})=>{
+ test.setTimeout(180_000);
+ const capturePages=process.env.PLAYWRIGHT_CAPTURE_FULL_PAGES!=='0';
+ await mkdir('screenshots',{recursive:true});
+ const errors:string[]=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+ await page.setViewportSize({width:1366,height:900});
+ await page.goto('/');
+ const stage=page.locator('.gateway-stage');
+ await expect(stage).toHaveAttribute('data-ready','true',{timeout:45000});
+ await expect(page.getByRole('button',{name:'Skip introduction'})).toBeVisible();
+ if(capturePages)await page.screenshot({path:'screenshots/01-introduction.png'});
+ await expect(page.getByRole('button',{name:'Skip introduction'})).toHaveCount(0,{timeout:20000});
+ const canvas=stage.locator('canvas');
+ const frameA=await canvas.screenshot({path:'screenshots/07-motion-a.png'});
+ await page.mouse.move(1086,407);
+ const frameB=await canvas.screenshot({path:'screenshots/08-motion-b.png'});
+ expect(frameA.equals(frameB)).toBe(false);
+ if(capturePages)await page.screenshot({path:'screenshots/02-desktop-hero.png'});
+ await page.getByRole('link',{name:'Explore portfolio'}).click();
+ await expect(page).toHaveURL(/#portfolio$/);
+ if(capturePages)await page.screenshot({path:'screenshots/03-landing-sections.png',fullPage:true,timeout:30_000});
+ await page.getByRole('button',{name:'Menu'}).click();
+ const menu=page.getByRole('dialog');
+ await expect(menu).toBeVisible();
+ if(capturePages)await page.screenshot({path:'screenshots/04-navigation.png'});
+ await menu.getByRole('button',{name:'Light theme'}).click();
+ await menu.getByLabel('Graphics quality').selectOption('Low');
+ await menu.getByRole('button',{name:'Close'}).click();
+ await expect(menu).not.toBeVisible();
+ await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+ if(capturePages)await page.screenshot({path:'screenshots/05-light-theme.png',fullPage:true,timeout:30_000});
+ await page.getByRole('link',{name:'View projects'}).click();
+ await expect(page).toHaveURL(/\/projects$/,{timeout:25_000});
+ await expect(page.getByRole('heading',{name:'Project museum',exact:true})).toBeVisible();
+ await page.getByRole('banner').getByRole('link',{name:'Nipur Kumar home'}).click();
+ await expect(page).toHaveURL(/\/$/,{timeout:25_000});
+ await expect(page.getByRole('heading',{name:/NIPUR.*KUMAR/})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Skip introduction'})).toHaveCount(0);
+ await page.getByRole('button',{name:'Menu'}).click();
+ await expect(menu.getByLabel('Graphics quality')).toHaveValue('Low');
+ await page.keyboard.press('Escape');
+ await expect(menu).not.toBeVisible();
+ expect(errors).toEqual([]);
+});
+test('mobile reduced motion and the retained routes remain usable',async({page,request})=>{
+ await mkdir('screenshots',{recursive:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/');
+ await expect(page.getByRole('heading',{name:/NIPUR.*KUMAR/})).toBeVisible();
+ await expect(page.locator('.gateway-stage')).toHaveAttribute('data-ready','true',{timeout:45000});
+ await expect(page.getByRole('button',{name:'Skip introduction'})).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+ await page.screenshot({path:'screenshots/06-mobile.png'});
+ for(const route of ['/about','/education','/experience','/skills','/projects','/certifications','/achievements','/resume','/contact',...projects.map(({slug})=>'/projects/'+slug)]){
+   expect((await request.get(route)).ok(),route).toBe(true);
+ }
+ const resume=await request.get('/assets/Nipur_Kumar_Resume.pdf');
+ expect(resume.ok()).toBe(true);
+ expect((await resume.body()).subarray(0,4).toString()).toBe('%PDF');
+});

@@ -1,0 +1,168 @@
+[
+  [
+    "Cybersecurity and SOC operations",
+    [
+      "SIEM",
+      "Security monitoring",
+      "Alert triage",
+      "Incident investigation",
+      "Log analysis",
+      "Event correlation",
+      "Threat detection",
+      "Threat intelligence fundamentals",
+      "Security operations"
+    ]
+  ],
+  [
+    "Security tools",
+    [
+      "Wazuh",
+      "Splunk",
+      "Sysmon",
+      "Wireshark",
+      "Windows Event Viewer",
+      "Sigma Rules",
+      "SPL",
+      "MITRE ATT&CK"
+    ]
+  ],
+  [
+    "Digital forensics",
+    [
+      "FTK Imager",
+      "Autopsy",
+      "The Sleuth Kit",
+      "EWF Tools",
+      "E01 forensic imaging",
+      "FAT32 filesystem examination",
+      "Evidence acquisition",
+      "Evidence integrity verification",
+      "Chain of custody",
+      "Cryptographic hashing",
+      "Metadata analysis",
+      "Forensic timeline reconstruction"
+    ]
+  ],
+  [
+    "Security engineering",
+    [
+      "Role-based access control",
+      "Multi-factor authentication",
+      "JWT",
+      "Session security",
+      "Tenant isolation",
+      "Audit logging",
+      "OWASP awareness",
+      "Secure API design",
+      "Evidence integrity",
+      "Rate limiting"
+    ]
+  ],
+  [
+    "Programming and scripting",
+    [
+      "Python",
+      "C++",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "Bash",
+      "Solidity",
+      "PowerShell"
+    ]
+  ],
+  [
+    "Frontend development",
+    [
+      "React.js",
+      "Next.js",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion",
+      "Material UI"
+    ]
+  ],
+  [
+    "Backend development",
+    [
+      "FastAPI",
+      "Flask",
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "SQLAlchemy"
+    ]
+  ],
+  [
+    "Databases and infrastructure",
+    [
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Docker",
+      "Docker Compose",
+      "MinIO",
+      "Nginx"
+    ]
+  ],
+  [
+    "Blockchain",
+    [
+      "Ethereum",
+      "Polygon",
+      "Solidity",
+      "Ethers.js",
+      "Web3.js",
+      "Hardhat",
+      "Truffle",
+      "Ganache",
+      "IPFS",
+      "Smart contracts"
+    ]
+  ],
+  [
+    "Computer vision and native development",
+    [
+      "OpenCV",
+      "dlib",
+      "Facial recognition",
+      "Android Studio",
+      "Kotlin",
+      "Java",
+      "JNI",
+      "NDK",
+      "OpenGL ES"
+    ]
+  ],
+  [
+    "Networking and cloud",
+    [
+      "TCP/IP",
+      "DNS",
+      "HTTP/HTTPS",
+      "SSH",
+      "Network security",
+      "AWS EC2",
+      "Amazon CloudWatch",
+      "Security groups"
+    ]
+  ],
+  [
+    "Development tools and operating systems",
+    [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Remix IDE",
+      "Vercel",
+      "Railway",
+      "Windows",
+      "Linux",
+      "Ubuntu",
+      "Kali Linux",
+      "Parrot OS"
+    ]
+  ]
+]

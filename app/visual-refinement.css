@@ -1,0 +1,85 @@
+/* Presentation-only art direction. Loaded by root layout; existing route-specific
+   styles, focus/recovery rules, themes and lab behavior are retained. */
+:root{--paper:#131816;--panel:#1d2420;--ink:#f0eee6;--muted:#b5beb6;--rule:#414a43;--accent:#d7bd93;--focus:#e8c78c;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;--pad:clamp(1rem,4.7vw,5.75rem)}
+:root[data-theme=light]{--paper:#f6f3ec;--panel:#eae7de;--ink:#202923;--muted:#505d53;--rule:#a4aba0;--accent:#5c4631;--focus:#775021}
+:root body{font-size:16px;-webkit-font-smoothing:antialiased}
+:root .topbar{padding-block:.55rem;background:var(--paper)}
+:root .brand{letter-spacing:.01em;font-size:.87rem}
+:root .topbar nav{font-size:.85rem;font-weight:550}
+:root .topbar nav a[aria-current=page]{text-decoration-thickness:2px;text-underline-offset:7px}
+:root .top-actions button{background:transparent;border-color:var(--rule);border-radius:3px}
+:root .eyebrow{letter-spacing:.12em;font-size:.72rem;font-weight:650}
+:root h2{letter-spacing:-.045em;font-weight:600}
+:root .pill{border-radius:3px;min-height:46px;padding:.7rem 1rem;gap:.85rem;font-weight:600;letter-spacing:0}
+:root .pill.solid{background:var(--ink);color:var(--paper)}
+:root .gateway .pill.solid{background:#e5d3b0;color:#171c19;border-color:#e5d3b0}
+:root .gateway .pill:not(.solid){background:#141b19; color:#f1eee7;border-color:#838e85}
+:root .gateway{min-height:clamp(650px,calc(100svh - 70px),900px)}
+:root .gateway h1{font-size:clamp(4.6rem,10.2vw,10rem);line-height:.85;letter-spacing:-.064em;font-weight:700;margin:1.7rem 0 1.55rem}
+:root .gateway h1 span+span{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.06em;color:#e5d3b0}
+:root .hero-intro{max-width:40ch;font-size:clamp(1rem,1.35vw,1.16rem);line-height:1.7}
+:root .gateway .hero-bottom{padding-block:1.1rem;color:#e6e5de}
+:root .work-index .section-lead{padding-bottom:1.55rem;margin-bottom:0}
+:root .work-index .section-lead h2,:root .profile-band h2,:root .index-section>h2,:root .contact-band h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.05em;font-size:clamp(2.5rem,5.3vw,5.5rem);line-height:1.02}
+/* The project list is an editorial index, not a dashboard of repeated cards. */
+:root .project-catalog{counter-reset:project;list-style:none}
+:root .catalog-entry{counter-increment:project;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.25fr);gap:clamp(.85rem,2.3vw,2.6rem);align-items:center;padding:clamp(1rem,2.4vw,2rem) 0;min-width:0}
+:root .catalog-entry::before{display:none}
+:root .catalog-visual{--diagram-surface:var(--panel);position:relative;isolation:isolate;aspect-ratio:3/2;background:var(--diagram-surface);border:1px solid var(--rule);color:var(--project-accent);overflow:hidden;min-width:0;display:grid;place-items:center}
+:root .catalog-visual::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:24px 24px;opacity:.14}
+:root .catalog-visual svg{width:89%;height:89%;display:block}
+:root .catalog-identity{min-width:0}
+:root .catalog-identity .eyebrow{color:var(--project-accent)}
+:root .catalog-entry h3{font-size:clamp(1.35rem,2.65vw,2.9rem);line-height:1.09;letter-spacing:-.047em;overflow-wrap:anywhere;margin:.35rem 0 .55rem}
+:root .catalog-entry h3 a{display:flex;align-items:baseline;justify-content:flex-start;min-width:0;gap:.45rem}
+:root .catalog-stack{font-size:.77rem;line-height:1.5;letter-spacing:0}
+:root .catalog-result{font-size:1rem;line-height:1.65;max-width:55ch}
+:root .catalog-actions{gap:0 1rem;margin-top:.65rem}
+:root .catalog-actions a{min-height:44px;font-size:.82rem;font-weight:650;gap:.3rem}
+:root .catalog-actions a svg{color:var(--project-accent)}
+:root .catalog-entry:focus-within .catalog-visual{border-color:var(--project-accent)}
+@media(hover:hover){:root .catalog-entry:hover .catalog-visual{border-color:var(--project-accent)}}
+:root .profile-band{background:var(--panel);padding-block:clamp(2rem,5vw,5rem);gap:clamp(1.25rem,5vw,5.25rem)}
+:root .profile-band .portrait{min-height:clamp(19rem,36vw,34rem);background-position:center 40%;border:1px solid var(--rule)}
+:root .profile-band .profile-copy p:not(.eyebrow){font-size:1.12rem;line-height:1.75;max-width:42ch}
+:root .index-section .index-grid a{padding:1.1rem .25rem;gap:.8rem 1.2rem}
+:root .index-grid h3{font-size:clamp(1.15rem,2vw,1.65rem);letter-spacing:-.03em}
+:root .index-grid p{line-height:1.55}
+:root .foot{color:var(--muted);font-size:.85rem}
+/* Route headlines and page-specific treatments. */
+:root .pro h1,:root .museum h1,:root .case-study h1{font-size:clamp(3rem,6.4vw,7.2rem);line-height:.98;letter-spacing:-.055em;font-weight:650}
+:root .about-copy h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.65rem,8vw,8rem);font-weight:400;letter-spacing:-.06em}
+:root .pro .pro-lede{font-size:clamp(1rem,1.3vw,1.22rem);line-height:1.7}
+:root .pro .pro-heading{padding-bottom:1.4rem;border-bottom:1px solid var(--rule);margin-bottom:1.7rem}
+:root .pro .pro-scene,:root .exhibit-stage{border-color:#596961}
+:root .pro .about-portrait{padding:.65rem;border:1px solid var(--rule)}
+:root .pro-education .academic-timeline li{min-height:clamp(155px,20vw,280px);padding-block:1.1rem}
+:root .pro-education .academic-timeline h2{font-size:clamp(1.45rem,2.65vw,2.65rem);line-height:1.12}
+:root .pro-experience .experience-controls button{font-size:clamp(1rem,1.85vw,1.45rem)}
+:root .pro-skills .skill-inspector{border-top-color:var(--accent);padding:clamp(1rem,2.5vw,2rem)}
+:root .pro-certifications .pro-heading{text-align:left}
+:root .pro-certifications .pro-lede{margin-inline:0}
+:root .pro .achievement-score{font-variant-numeric:tabular-nums;letter-spacing:-.055em}
+:root .pro .contact-composer{background:var(--panel);padding:clamp(1rem,3vw,2rem)}
+:root .pro button,:root .museum button,:root .exhibit-lab button,:root .exhibit-lab select,:root .exhibit-lab textarea{border-radius:3px}
+:root .museum .view-museum .exhibit-stage{min-height:clamp(300px,35vw,490px)}
+:root .museum .museum-preview{padding-block:1.35rem;gap:1rem 1.5rem}
+:root .museum .museum-preview h2,:root .case-study .project-brief h2{font-size:clamp(1.45rem,2.65vw,2.5rem);letter-spacing:-.04em}
+:root .museum-tabs{gap:0;align-items:stretch;border-block:1px solid var(--rule);padding:0}
+:root .museum-tabs button{flex:1 1 auto;border:0;border-right:1px solid var(--rule);border-radius:0;background:transparent;padding:.75rem;font-weight:550}
+:root .museum-tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+:root .case-study .case-intro{margin-bottom:1.5rem}
+:root .case-study .case-intro .case-title{line-height:1.55}
+:root .case-study .project-brief{padding:1.3rem 0;margin:1.5rem 0 2.3rem}
+:root .case-study .project-brief dl{gap:1.25rem 2rem}
+:root .case-study .project-brief dd{line-height:1.65}
+:root .case-study .lab-panel,:root .case-study .scan-ledger{background:var(--panel)}
+:root .case-study .lab-status{border-left-color:var(--project-accent,var(--exhibit-accent))}
+:root .case-study .exhibit-lab{border-top-color:var(--project-accent,var(--exhibit-accent))}
+:root .case-study .architecture-layers li,:root .case-study .case-workflow li{background:transparent;border-top-color:var(--project-accent,var(--exhibit-accent))}
+:root .case-study .case-stack li{border-radius:2px}
+@media(max-width:900px){:root .catalog-entry{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.75rem 1.3rem}:root .catalog-visual{grid-row:span 2}:root .catalog-result{grid-column:2}:root .catalog-entry h3{font-size:clamp(1.45rem,3.5vw,2.5rem)}}
+@media(max-width:670px){:root .gateway{min-height:720px}:root .gateway h1{font-size:clamp(3.8rem,15vw,6.6rem)}:root .hero-content{padding-top:16rem}:root .hero-intro{font-size:1rem}:root .hero-actions{gap:.4rem}:root .hero-bottom{flex-wrap:wrap}:root .catalog-entry{grid-template-columns:minmax(0,1fr);gap:.85rem;padding:1.25rem 0}:root .catalog-visual{grid-row:auto;aspect-ratio:2/1}:root .catalog-visual svg{width:70%;height:90%}:root .catalog-result{grid-column:1}:root .catalog-entry h3{font-size:1.8rem}:root .catalog-actions{margin-top:.25rem}:root .profile-band .portrait{min-height:clamp(15rem,70vw,28rem)}:root .profile-band .profile-copy p:not(.eyebrow){font-size:1rem}:root .pro h1,:root .museum h1,:root .case-study h1{font-size:clamp(2.75rem,10vw,4.6rem)}:root .about-copy h1{font-size:clamp(3.6rem,13vw,5.5rem)}:root .museum-tabs button{flex:1 1 42%}:root .museum .view-museum .exhibit-stage{min-height:290px}}
+@media(prefers-reduced-motion:reduce){:root .catalog-visual,:root .catalog-entry{transition:none}}
+@media print{:root .catalog-visual{display:none}:root .catalog-entry{grid-template-columns:1fr 1fr}}
+@media(max-width:365px){:root .topbar .brand{font-size:.76rem;gap:.35rem}:root .top-actions{gap:.35rem;font-size:.76rem}:root .top-actions button{padding:.45rem .5rem}:root .gateway .hero-actions .pill{padding:.62rem .75rem}}

@@ -1,0 +1,28 @@
+dist/
+node_modules/
+.env*
+assets-source/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+screenshots/
+
+# Local development and agent tooling
+.github/modernize/
+.vercel/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and recovery archives
+*.log
+*.zip
+*.bundle
+*.bak
+*.pem
+*.key
+*.pfx
+*.p12
