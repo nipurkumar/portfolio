@@ -96,7 +96,7 @@ export const projects: Project[] = [
    outcome:'I tested the workflow from job application and freelancer selection to work delivery, escrow release and reviews in simulated or test-network conditions.',
    limits:'The portfolio demonstration uses a fictional balance and requires no wallet or real cryptocurrency.',
    flow:[['Post','A client opens a fictional 1 ETH job.'],['Fund','Lock the fictional amount in escrow.'],['Submit','Attach a synthetic IPFS work reference.'],['Release','Client approval releases the simulated escrow.']] },
- { slug:'fras',name:'FRAS',title:'Face Recognition Attendance System',field:'Computer vision',color:'#b6c4b3',repo:'FaceAttendanceRecognitionSystem',
+ { slug:'fras',name:'FRAS',title:'Face Recognition Attendance System',field:'Computer vision',color:'#b6c4b3',repo:'FaceAttendanceRecognitionSystem',demo:'https://fras-v2.vercel.app',
    stack:['Python','OpenCV','dlib','FastAPI','MongoDB','React'],
    overview:'An attendance system with face enrollment, recognition and attendance reports.',
    problem:'Manual roll call takes class time and requires subsequent record entry.',
